@@ -1,0 +1,360 @@
+
+openapi: 3.0.3
+
+info:
+  title: MiniBlog API
+  description: API REST para gestionar autores y publicaciones.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+    description: Servidor local de desarrollo
+
+tags:
+  - name: Authors
+    description: Operaciones relacionadas con autores
+  - name: Posts
+    description: Operaciones relacionadas con publicaciones
+
+paths:
+
+  /authors:
+    get:
+      tags:
+        - Authors
+      summary: Obtener todos los autores
+      responses:
+        '200':
+          description: Lista de autores obtenida correctamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Author'
+
+    post:
+      tags:
+        - Authors
+      summary: Crear un autor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorInput'
+            example:
+              name: Margarita
+              email: marga@gmail.com
+              bio: Autora de prueba
+      responses:
+        '201':
+          description: Autor creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Author'
+        '400':
+          description: Datos inválidos
+        '409':
+          description: El email ya está registrado
+
+  /authors/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ID del autor
+        schema:
+          type: integer
+
+    get:
+      tags:
+        - Authors
+      summary: Obtener un autor por ID
+      responses:
+        '200':
+          description: Autor encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Author'
+        '404':
+          description: Autor no encontrado
+
+    put:
+      tags:
+        - Authors
+      summary: Actualizar un autor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorUpdate'
+      responses:
+        '200':
+          description: Autor actualizado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Author'
+        '400':
+          description: Datos inválidos
+        '404':
+          description: Autor no encontrado
+        '409':
+          description: El email ya está registrado
+
+    delete:
+      tags:
+        - Authors
+      summary: Eliminar un autor
+      responses:
+        '204':
+          description: Autor eliminado correctamente
+        '404':
+          description: Autor no encontrado
+
+  /posts:
+    get:
+      tags:
+        - Posts
+      summary: Obtener todas las publicaciones
+      responses:
+        '200':
+          description: Lista de publicaciones obtenida correctamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+
+    post:
+      tags:
+        - Posts
+      summary: Crear una publicación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostInput'
+            example:
+              title: Mi primera publicación
+              content: Este es el contenido de prueba.
+              author_id: 1
+              published: false
+      responses:
+        '201':
+          description: Publicación creada correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '400':
+          description: Datos inválidos
+        '409':
+          description: El author_id no existe
+
+  /posts/author/{author_id}:
+    get:
+      tags:
+        - Posts
+      summary: Obtener publicaciones de un autor
+      parameters:
+        - name: author_id
+          in: path
+          required: true
+          description: ID del autor
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Publicaciones del autor obtenidas correctamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+
+  /posts/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ID de la publicación
+        schema:
+          type: integer
+
+    get:
+      tags:
+        - Posts
+      summary: Obtener una publicación por ID
+      responses:
+        '200':
+          description: Publicación encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '404':
+          description: Publicación no encontrada
+
+    put:
+      tags:
+        - Posts
+      summary: Actualizar una publicación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostUpdate'
+      responses:
+        '200':
+          description: Publicación actualizada correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '400':
+          description: Datos inválidos
+        '404':
+          description: Publicación no encontrada
+        '409':
+          description: El author_id no existe
+
+    delete:
+      tags:
+        - Posts
+      summary: Eliminar una publicación
+      responses:
+        '204':
+          description: Publicación eliminada correctamente
+        '404':
+          description: Publicación no encontrada
+
+components:
+  schemas:
+
+    Author:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Margarita
+        email:
+          type: string
+          format: email
+          example: marga@gmail.com
+        bio:
+          type: string
+          nullable: true
+          example: Autora de prueba
+        created_at:
+          type: string
+          format: date-time
+
+    AuthorInput:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+          example: Margarita
+        email:
+          type: string
+          format: email
+          example: marga@gmail.com
+        bio:
+          type: string
+          nullable: true
+          example: Autora de prueba
+
+    AuthorUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Margarita actualizada
+        email:
+          type: string
+          format: email
+          example: nuevo@gmail.com
+        bio:
+          type: string
+          nullable: true
+          example: Nueva biografía
+
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Mi primera publicación
+        content:
+          type: string
+          example: Este es el contenido de prueba.
+        author_id:
+          type: integer
+          example: 1
+        published:
+          type: boolean
+          example: false
+        created_at:
+          type: string
+          format: date-time
+        author_name:
+          type: string
+          example: Margarita
+        author_email:
+          type: string
+          format: email
+          example: marga@gmail.com
+
+    PostInput:
+      type: object
+      required:
+        - title
+        - content
+        - author_id
+      properties:
+        title:
+          type: string
+          example: Mi primera publicación
+        content:
+          type: string
+          example: Este es el contenido de prueba.
+        author_id:
+          type: integer
+          example: 1
+        published:
+          type: boolean
+          default: false
+
+    PostUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          example: Título actualizado
+        content:
+          type: string
+          example: Contenido actualizado
+        author_id:
+          type: integer
+          example: 1
+        published:
+          type: boolean
+          example: true

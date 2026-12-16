@@ -83,7 +83,7 @@ const update = async (req, res, next) => {
     res.json(post);
   } catch (err) {
     if (err.code === "23503")
-      return res.status(400).json({ error: "author_id no existe" });
+      return res.status(409).json({ error: "author_id no existe" });
     next(err);
   }
 };

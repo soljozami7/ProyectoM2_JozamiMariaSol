@@ -49,7 +49,7 @@ const create = async (req, res, next) => {
        res.status(201).json(author);
     } catch (error) {
         if (error.code === "23505")
-            return res.status (400).json({error: "Email ya esta en uso"});
+            return res.status (409).json({error: "Email ya esta en uso"});
         next(error);
     }
 };
@@ -75,7 +75,7 @@ const update = async (req, res, next) => {
        res.json(author);
     } catch (error) {
         if(error.code === "23505")
-            return res.status(400).json({error: "Email ya esta en uso"})
+            return res.status(409).json({error: "Email ya esta en uso"})
         next(error);
     }
 };

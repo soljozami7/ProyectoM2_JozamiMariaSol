@@ -9,7 +9,10 @@ import postsRouter from "./routes/posts.routes.js";
 
 import errorHandler from "./middlewares/errorHandler.js";
 import notFound from "./middlewares/notFound.js";
+import swaggerUi from "swagger-ui-express";
+import YAML from "yamljs";
 
+const swaggerDocument = YAML.load("./docs/openapi.yaml");
 const app = express();
 
 const apiLimiter = rateLimit({
@@ -45,6 +48,13 @@ app.get("/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Documentación Swagger
+app.get("/api-docs/openapi.json", (req, res) => {
+  res.json(swaggerDocument);
+});
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Rutas
 app.use("/authors", authorsRouter);
