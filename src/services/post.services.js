@@ -5,8 +5,8 @@ const getAllposts = async () => {
     `SELECT p.id, p.title, p.content, p.published, p.created_at, p.author_id, 
     a.name AS author_name, a.email AS author_email    
     FROM posts p
-    JOIN authors a ON p.author_id = a.id)
-    ORDER BY p.createad_at DESC`
+    JOIN authors a ON p.author_id = a.id
+    ORDER BY p.created_at DESC`
   );
   return rows;
   
@@ -17,7 +17,7 @@ const getPostById = async (id) => {
     `SELECT p.id, p.title, p.content, p.published, p.created_at, p.author_id, 
     a.name AS author_name, a.email AS author_email    
     FROM posts p
-    JOIN authors a ON p.author_id = a.id)
+    JOIN authors a ON p.author_id = a.id
     WHERE p.id = $1`,
      [id]);
   return rows[0]|| null;
@@ -28,11 +28,11 @@ const getPostByAuthorId = async (author_id) => {
     `SELECT p.id, p.title, p.content, p.published, p.created_at, p.author_id, 
     a.name AS author_name, a.email AS author_email    
     FROM posts p
-    JOIN authors a ON p.author_id = a.id)
+    JOIN authors a ON p.author_id = a.id
     WHERE p.author_id = $1
     ORDER BY p.created_at DESC`,
     [author_id]);
-  return rows[0]|| null;
+  return rows
 };
 
 
@@ -41,7 +41,7 @@ const createPost = async ({title, content, author_id, published}) => {
 `INSERT INTO posts (title, content, author_id, published)
 VALUES ($1, $2, $3, $4) 
 RETURNING *`,
-  [title, content, author_id, published|| null],
+  [title, content, author_id, published ?? false],
   );
   return rows [0];
 }
@@ -64,7 +64,7 @@ const updatePost = async (id,{ title, content, author_id, published}) => {
 
 const deletePost = async (id) => {
   const { rowCount } = await pool.query(
-`DELETE FROM posts WHERE id = $1`
+`DELETE FROM posts WHERE id = $1`,
 [id]);
   return rowCount > 0;
 };

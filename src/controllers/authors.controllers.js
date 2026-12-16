@@ -19,17 +19,23 @@ const getAll = async (req, res, next) => {
 
 const getById = async (req, res, next) => {
     try {
-        const authors = await getAuthorById(req.params.id);
-        if(!author) return res.status(404).json({error:"Author not found"});
-        res.json(authors);
+        const author = await getAuthorById(req.params.id);
+
+        if (!author) {
+            return res.status(404).json({ error: "Author not found" });
+        }
+
+        res.json(author);
+
     } catch (error) {
-    next(error);
+        next(error);
     }
 };
 
+
 const create = async (req, res, next) => {
     try {
-        const parsed = await parseWithSchema(req.body);
+        const parsed = parseWithSchema(authorCreateSchema, req.body);
         if (!parsed.success) {
             return res.status(400).json({error: parsed.error});
         }
@@ -51,10 +57,10 @@ const create = async (req, res, next) => {
 
 const update = async (req, res, next) => {
     try {
-        const parsed = await parseWithSchema(req.body);
+        const parsed = parseWithSchema(authorUpdateSchema,req.body);
 
         if (!parsed.success) {
-            res.status(400).json({error: parsed.error});}
+            return res.status(400).json({error: parsed.error});}
 
        const {name, email, bio }  = parsed.data;
        const author = await updateAuthor(req.params.id, {
@@ -62,7 +68,10 @@ const update = async (req, res, next) => {
         email, 
         bio
        });
-       if(!author) return res.status(404).json({error: "Autor no encontrado"});
+
+       if(!author){
+         return res.status(404).json({error: "Autor no encontrado"});
+       } 
        res.json(author);
     } catch (error) {
         if(error.code === "23505")
@@ -70,6 +79,7 @@ const update = async (req, res, next) => {
         next(error);
     }
 };
+
 
 const remove = async (req, res, next) => {
     try {

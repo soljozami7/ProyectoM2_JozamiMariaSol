@@ -1,15 +1,10 @@
 import { z } from "zod";
 
 const emailSchema = z.string().trim().min(1, "email es requerido").email("email inválido");
-const passwordSchema = z.string().min(1, "password es requerido");
 const authorNameSchema = z.string().trim().min(1, "nombre es requerido");
 const authorUpdateNameSchema = z.string().trim().min(1, "El nombre no puede estar vacio");
 
 
-const loginSchema = z.object({
-  email: emailSchema,
-  password: passwordSchema,
-});
 
 const authorCreateSchema = z.object({
   name: authorNameSchema,
@@ -81,10 +76,8 @@ export {
   authorUpdateSchema,
   postCreateSchema,
   postUpdateSchema,
-  loginSchema,
   emailSchema,
-  passwordSchema,
- };
+  };
 
 
 

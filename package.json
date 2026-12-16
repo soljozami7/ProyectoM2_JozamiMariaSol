@@ -12,7 +12,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest",
     "start": "node src/index.js",
     "dev": "node --watch src/index.js"
   },
@@ -29,6 +29,7 @@
     "content-type": "^2.1.0",
     "cookie": "^0.7.2",
     "cookie-signature": "^1.2.2",
+    "cors": "^2.8.6",
     "debug": "^4.4.3",
     "depd": "^2.0.0",
     "detect-libc": "^2.1.2",
@@ -45,6 +46,7 @@
     "etag": "^1.8.1",
     "expect-type": "^1.4.0",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "fdir": "^6.5.0",
     "finalhandler": "^2.1.1",
     "forwarded": "^0.2.0",
@@ -55,6 +57,7 @@
     "gopd": "^1.2.0",
     "has-symbols": "^1.1.0",
     "hasown": "^2.0.4",
+    "helmet": "^9.0.0",
     "http-errors": "^2.0.1",
     "iconv-lite": "^0.7.3",
     "inherits": "^2.0.4",
@@ -113,6 +116,8 @@
     "split2": "^4.2.0",
     "statuses": "^2.0.2",
     "std-env": "^4.3.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
     "tinybench": "^6.2.5",
     "tinyexec": "^1.5.1",
     "tinyglobby": "^0.2.17",
@@ -125,9 +130,11 @@
     "vitest": "^5.1.2",
     "why-is-node-running": "^3.2.1",
     "wrappy": "^1.0.2",
-    "xtend": "^4.0.2"
+    "xtend": "^4.0.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.1.2"
+    "@vitest/coverage-v8": "^5.1.2",
+    "supertest": "^7.3.2"
   }
 }
