@@ -1,5 +1,6 @@
+
 const errorHandler = (err, req, res, next) => {
-  console.error(`[ERROR] ${req.method} ${req.path}:`, err.message);
+  console.error(`[ERROR] ${req.method} ${req.path}:`, err);
 
   if (err.code === '22P02') {
     return res.status(400).json({ error: 'Formato de ID invalido' });
