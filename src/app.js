@@ -14,6 +14,7 @@ import YAML from "yamljs";
 
 const swaggerDocument = YAML.load("./docs/openapi.yaml");
 const app = express();
+app.set('trust proxy', 1);
 
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
